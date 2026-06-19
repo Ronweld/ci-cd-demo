@@ -1,0 +1,28 @@
+trigger:
+  branches:
+    include:
+      - main   # Se ejecuta en cada push a main
+
+pool:
+  vmImage: 'ubuntu-latest'   # Usa un agente Ubuntu
+
+steps:
+  # 1. Configurar Node.js (puedes cambiar a .NET si es necesario)
+  - task: UseNode@1
+    inputs:
+      version: '18.x'
+
+  # 2. Restaurar dependencias
+  - script: |
+      npm install
+    displayName: 'Instalar dependencias'
+
+  # 3. Construir aplicación
+  - script: |
+      npm run build
+    displayName: 'Construir aplicación'
+
+  # 4. Ejecutar pruebas
+  - script: |
+      npm test
+    displayName: 'Ejecutar pruebas'
