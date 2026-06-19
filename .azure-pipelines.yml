@@ -17,11 +17,6 @@ steps:
       npm install
     displayName: 'Instalar dependencias'
 
-  # 3. Construir aplicación
-  - script: |
-      npm run build
-    displayName: 'Construir aplicación'
-
   # 4. Ejecutar pruebas
   - script: |
       npm test
